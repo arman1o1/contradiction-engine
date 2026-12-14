@@ -1,34 +1,34 @@
-# Contradiction Engine
+﻿# Contradiction Engine
 
 **4M-token whole-corpus scientific, specification, and regulatory contradiction graph powered by SubQ Savant 1.4.**
 
-Feed **hundreds of full documents** (specifications, PEPs, RFCs, arXiv papers, SEC filings, or legal contracts) into a single [SubQ Savant 1.4](https://subq.ai) request to uncover **direct cross-document contradictions**, **unlinked superseded standards**, **metric incompatibilities**, and **field-wide blindspots**—paired with a built-in **Okapi BM25 RAG Blindspot Proof** showing what standard chunked retrieval misses.
+Feed **hundreds of full documents** (specifications, PEPs, RFCs, arXiv papers, SEC filings, or legal contracts) into a single [SubQ Savant 1.4](https://subq.ai) request to uncover **direct cross-document contradictions**, **unlinked superseded standards**, **metric incompatibilities**, and **field-wide blindspots**â€”paired with a built-in **Okapi BM25 RAG Blindspot Proof** showing what standard chunked retrieval misses.
 
-> Built for **The Contextmaxxing Competition** (`#BuiltWithSavant` `#contest` — **Best Document Intelligence**).
+> Built for **The Contextmaxxing Competition** (`#BuiltWithSavant` `#contest` â€” **Best Document Intelligence**).
 
 ---
 
-## Live Proof: 373 Full Python PEPs (`1.45M Tokens · 1 Request · $0.1516`)
+## Live Proof: 373 Full Python PEPs (`1.45M Tokens Â· 1 Request Â· $0.1516`)
 
 We ran `contradiction-engine analyze` live across **373 full Python Enhancement Proposals** from [`python/peps`](https://github.com/python/peps) in a single SubQ Savant 1.4 pass (`docs/live_peps_contradictions.html`):
 
 | Metric | Live SubQ Savant 1.4 Run |
 | :--- | :--- |
 | **Documents Read Simultaneously** | **373 full PEP specifications** |
-| **Prompt Tokens (1 pass)** | **1,447,287 tokens** (1.45× larger than 1M dense models) |
+| **Prompt Tokens (1 pass)** | **1,447,287 tokens** (1.45Ã— larger than 1M dense models) |
 | **Reasoning Tokens** | **10,776 reasoning tokens** |
-| **Savant Cost** | **\$0.1516** (**30.0× cheaper** than dense 1M+ pricing) |
-| **Okapi BM25 RAG Blindspot Proof** | **RAG saw only 11/373 docs (2.9%) → missed 4/6 contradictions** |
+| **Savant Cost** | **\$0.1516** (**30.0Ã— cheaper** than dense 1M+ pricing) |
+| **Okapi BM25 RAG Blindspot Proof** | **RAG saw only 11/373 docs (2.9%) â†’ missed 4/6 contradictions** |
 
 ### 6 Real Cross-PEP Contradictions Uncovered
-1. **`[HIGH] pep-0100 vs pep-0393`** — PEP 100's 16-bit internal Unicode format is silently superseded by PEP 393; both remain `Final` with no `Superseded-By` link.
-2. **`[HIGH] pep-0302 vs pep-0451`** — Import hook protocol replaced `find_module/load_module` with `find_spec/exec_module`, yet PEP 302 remains `Final` without a supersession link.
-3. **`[HIGH] pep-0255 vs pep-0342`** — `yield` inside `try/finally` is explicitly forbidden by PEP 255 but allowed by PEP 342, without marking PEP 255 superseded.
-4. **`[MEDIUM] pep-0376 vs pep-0427`** — Incompatible `RECORD` hash and `INSTALLER` requirements for `.dist-info` installed distributions.
-5. **`[MEDIUM] pep-0483 vs pep-0484`** — `typing.Callable` is simultaneously forbidden (PEP 483) and supported (PEP 484) in `isinstance` checks.
-6. **`[MEDIUM] pep-0484 vs pep-0526`** — PEP 526 introduces runtime variable-annotation semantics that PEP 484 explicitly disclaims.
+1. **`[HIGH] pep-0100 vs pep-0393`** â€” PEP 100's 16-bit internal Unicode format is silently superseded by PEP 393; both remain `Final` with no `Superseded-By` link.
+2. **`[HIGH] pep-0302 vs pep-0451`** â€” Import hook protocol replaced `find_module/load_module` with `find_spec/exec_module`, yet PEP 302 remains `Final` without a supersession link.
+3. **`[HIGH] pep-0255 vs pep-0342`** â€” `yield` inside `try/finally` is explicitly forbidden by PEP 255 but allowed by PEP 342, without marking PEP 255 superseded.
+4. **`[MEDIUM] pep-0376 vs pep-0427`** â€” Incompatible `RECORD` hash and `INSTALLER` requirements for `.dist-info` installed distributions.
+5. **`[MEDIUM] pep-0483 vs pep-0484`** â€” `typing.Callable` is simultaneously forbidden (PEP 483) and supported (PEP 484) in `isinstance` checks.
+6. **`[MEDIUM] pep-0484 vs pep-0526`** â€” PEP 526 introduces runtime variable-annotation semantics that PEP 484 explicitly disclaims.
 
-Open [`docs/live_peps_contradictions.html`](docs/live_peps_contradictions.html) to explore the interactive **Cross-Document Contradiction Graph SVG**, side-by-side claim cards, field-wide blindspots, and BM25 RAG proof table.
+Open [`docs/live_peps_contradictions.html`](https://arman1o1.github.io/contradiction-engine/live_peps_contradictions.html) to explore the interactive **Cross-Document Contradiction Graph SVG**, side-by-side claim cards, field-wide blindspots, and BM25 RAG proof table.
 
 ---
 
