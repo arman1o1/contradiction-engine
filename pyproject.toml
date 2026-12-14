@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "contradiction-engine"
+version = "0.1.0"
+description = "4M-token whole-corpus scientific & regulatory contradiction graph powered by SubQ Savant 1.4"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "Arman"}]
+keywords = ["document-intelligence", "arxiv", "contradiction-detection", "long-context", "subq", "savant"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+contradiction-engine = "contradiction_engine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
